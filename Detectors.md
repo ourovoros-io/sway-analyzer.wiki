@@ -31,7 +31,7 @@ Checks for functions that make use of the `LDC` assembly instruction without acc
 
 ### Recommendation
 
-Ensure that only the contract’s owner can fetched code from a set of whitelisted addresses.
+Ensure that only the contract’s owner can fetch code from a set of whitelisted addresses.
 
 ## Boolean Comparison
 
