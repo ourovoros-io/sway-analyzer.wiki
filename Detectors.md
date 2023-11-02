@@ -1,3 +1,4 @@
+
 ## Arbitrary Asset Transfer
 
 * Name: `arbitrary_asset_transfer`
@@ -9,11 +10,11 @@ Checks for functions that transfer native assets to an arbitrary address without
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/arbitrary_asset_transfer/src/main.sw)
 
 ### Recommendation
 
-TODO
+Ensure that an arbitrary user cannot access unauthorised funds.
 
 ## Arbitrary Code Execution
 
@@ -26,11 +27,11 @@ Checks for functions that make use of the `LDC` assembly instruction without acc
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/arbitrary_code_execution/src/main.sw)
 
 ### Recommendation
 
-TODO
+Ensure that only the contract’s owner can fetched code from a set of whitelisted addresses.
 
 ## Boolean Comparison
 
@@ -43,11 +44,11 @@ Checks if an expression contains a comparison with a boolean literal, which is u
 
 ### Exploit Scenario
 
-TODO
+ [Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/boolean_comparison/src/main.sw)
 
 ### Recommendation
 
-TODO
+Remove the redundant boolean literal.
 
 ## Discarded Assignment
 
@@ -60,11 +61,11 @@ Checks for variables that are assigned to without being utilized.
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/discarded_assignment/src/main.sw)
 
 ### Recommendation
 
-TODO
+Remove the redundant code or utilize such variables.
 
 ## Division Before Multiplication
 
@@ -77,11 +78,11 @@ Checks for division operations before multiplications, which can result in value
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/division_before_multiplication/src/main.sw)
 
 ### Recommendation
 
-TODO
+Do the multiplication before the division to avoid truncating the result.
 
 ## Explicit Return Statement
 
@@ -94,11 +95,11 @@ Checks for functions that end with explicit `return` statements, which is unnece
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/explicit_return_statement/src/main.sw)
 
 ### Recommendation
 
-TODO
+Opt for the rust-like coding style for the returned value.
 
 ## External Call In Loop
 
@@ -111,11 +112,11 @@ Checks if any functions contain any loops which performs calls to external funct
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/external_call_in_loop/src/main.sw)
 
 ### Recommendation
 
-TODO
+Avoid external calls in a loop, especially in one of dynamic size.
 
 ## Inline Assembly Usage
 
@@ -128,11 +129,11 @@ Checks functions for inline assembly usage.
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/inline_assembly_usage/src/main.sw)
 
 ### Recommendation
 
-TODO
+Avoid using low-level assembly unless it’s necessary.
 
 ## Large Literal
 
@@ -145,11 +146,11 @@ Checks for expressions that contain large literal values, which may be difficult
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/large_literal/src/main.sw)
 
 ### Recommendation
 
-TODO
+Consider delineating large literal values with underscores to improve readability, e.g: `1_234_567_890`
 
 ## Magic Number
 
@@ -162,11 +163,11 @@ Checks for expressions that contain irregular numerical constants that can be in
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/magic_number/src/main.sw)
 
 ### Recommendation
 
-TODO
+Create named constants for magic numbers to improve code readability.
 
 ## Missing Logs
 
@@ -179,11 +180,11 @@ Checks for publicly-accessible functions that make changes to storage variables 
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/missing_logs/src/main.sw)
 
 ### Recommendation
 
-TODO
+Emit logs for critical storage variable changes.
 
 ## Msg Amount In Loop
 
@@ -196,11 +197,11 @@ Checks for calls to `std::context::msg_amount()` or `std::registers::balance()` 
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/msg_amount_in_loop/src/main.sw)
 
 ### Recommendation
 
-TODO
+Store the value of `std::context::msg_amount()` or `std::registers::balance()` in a local variable and decrement it over each loop iteration.
 
 ## Non Zero Identity Validation
 
@@ -213,11 +214,11 @@ Checks to see if functions containing `Identity`, `Address` and `ContractId` par
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/non_zero_identity_validation/src/main.sw)
 
 ### Recommendation
 
-TODO
+Add the necessary `require` checks for all `Identity`, `Address` and `ContractId` parameters.
 
 ## Potential Infinite Loop
 
@@ -230,11 +231,11 @@ Checks for potentially infinite loops.
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/potential_infinite_loop/src/main.sw)
 
 ### Recommendation
 
-TODO
+Ensure that loops have a defined range and exit point in order to prevent infinite loops.
 
 ## Redundant Comparison
 
@@ -247,11 +248,11 @@ Checks for functions that make redundant comparisons.
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/redundant_comparison/src/main.sw)
 
 ### Recommendation
 
-TODO
+Avoid redundant comparisons to reduce the gas used or avoid a logical issue.
 
 ## Redundant Storage Access
 
@@ -264,11 +265,11 @@ Checks for redundant calls to `storage.x.read()` and `storage.x.write(x)`.
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/redundant_storage_access/src/main.sw)
 
 ### Recommendation
 
-TODO
+Use local variables to hold the storage lookup result.
 
 ## Storage Field Mutability
 
@@ -281,11 +282,11 @@ Checks for any storage fields that can be refactored into constants or configura
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/storage_field_mutability/src/main.sw)
 
 ### Recommendation
 
-TODO
+Consider changing such storage fields with constants or configurable fields to reduce the gas cost.
 
 ## Storage Not Updated
 
@@ -298,11 +299,11 @@ Checks for local variables that are read from storage, then modified without bei
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/storage_not_updated/src/main.sw)
 
 ### Recommendation
 
-TODO
+Write back to storage after all changes to the local variables.
 
 ## Storage Read In Loop Condition
 
@@ -315,11 +316,11 @@ Checks for loops that contain a storage read in their condition, which can incre
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/storage_read_in_loop_condition/src/main.sw)
 
 ### Recommendation
 
-TODO
+Use a local variable to hold the loop computation result.
 
 ## Strict Equality
 
@@ -332,11 +333,11 @@ Checks for the use of strict equalities, which can be manipulated by an attacker
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/strict_equality/src/main.sw)
 
 ### Recommendation
 
-TODO
+Avoid using strict equalities that can be manipulated by an attacker to avoid DoS attacks.
 
 ## Unchecked Call Payload
 
@@ -349,11 +350,11 @@ Checks for functions that supply a `raw_ptr` argument to the `CALL` assembly ins
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/unchecked_call_payload/src/main.sw)
 
 ### Recommendation
 
-TODO
+If the payload supplied to the `CALL` assembly instruction is arbitary, ensure its length is at least `32` bytes long.
 
 ## Unprotected Initialization
 
@@ -366,11 +367,11 @@ Checks for initializer functions that can be called without requirements.
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/unprotected_initialization/src/main.sw)
 
 ### Recommendation
 
-TODO
+Impose access control to all initialization functions.
 
 ## Unprotected Storage Variable
 
@@ -383,11 +384,11 @@ Checks for functions that make changes to storage variables without access restr
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/unprotected_storage_variable/src/main.sw)
 
 ### Recommendation
 
-TODO
+Impose access control to all functions that make critical storage variable changes.
 
 ## Unsafe Timestamp Usage
 
@@ -400,11 +401,11 @@ Checks for dependence on `std::block::timestamp` or `std::block::timestamp_of_bl
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/unsafe_timestamp_usage/src/main.sw)
 
 ### Recommendation
 
-TODO
+Avoid relying on `std::block::timestamp` or `std::block::timestamp_of_block`.
 
 ## Unused Import
 
@@ -417,11 +418,11 @@ Checks for imported symbols that are not used.
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/unused_import/src/main.sw)
 
 ### Recommendation
 
-TODO
+Remove all unnecessary imports.
 
 ## Weak Prng
 
@@ -434,8 +435,8 @@ Checks for weak PRNG due to a modulo operation on a block timestamp.
 
 ### Exploit Scenario
 
-TODO
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/weak_prng/src/main.sw)
 
 ### Recommendation
 
-TODO
+Avoid insecure mechanisms as a source of randomness.
