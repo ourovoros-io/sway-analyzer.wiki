@@ -152,6 +152,23 @@ Checks for expressions that contain large literal values, which may be difficult
 
 Consider delineating large literal values with underscores to improve readability, e.g: `1_234_567_890`
 
+## Locked Native Asset
+
+* Name: `locked_native_asset`
+* Severity: 🔴 High
+
+### Description
+
+Checks if a contract can withdraw potential incoming native assets.
+
+### Exploit Scenario
+
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/locked_native_asset/src/main.sw)
+
+### Recommendation
+
+Consider adding a withdraw function.
+
 ## Magic Number
 
 * Name: `magic_number`
@@ -168,6 +185,23 @@ Checks for expressions that contain irregular numerical constants that can be in
 ### Recommendation
 
 Create named constants for magic numbers to improve code readability.
+
+## Manipulatable Balance Usage
+
+* Name: `manipulatable_balance_usage`
+* Severity: 🟡 Medium
+
+### Description
+
+Checks if any functions contain balance usage which can potentially be manipulated.
+
+### Exploit Scenario
+
+[Test scenarios](https://github.com/camden-smallwood/sway-analyzer/blob/main/test/manipulatable_balance_usage/src/main.sw)
+
+### Recommendation
+
+Ensure that contracts do not rely on an asset's balance for critical computations.
 
 ## Missing Logs
 
